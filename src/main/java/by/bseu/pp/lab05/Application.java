@@ -27,8 +27,13 @@ public class Application {
     /** Обрабатывает ожидаемые ошибки одной операции; следующие сценарии продолжаются. */
     public static void runScenario(String title, Runnable action) {
         System.out.println("Сценарий: " + title);
-        // TODO 7: выполните action.run() внутри try; обработайте два типа исключений.
-        // Успех: "Операция выполнена". Ошибки: префикс из методички + ex.getMessage().
-        throw new UnsupportedOperationException("TODO: runScenario");
+        try {
+            action.run();
+            System.out.println("Операция выполнена");
+        } catch (ValidationException ex) {
+            System.out.println("Ошибка данных: " + ex.getMessage());
+        } catch (OrderOperationException ex) {
+            System.out.println("Операция отклонена: " + ex.getMessage());
+        }
     }
 }
